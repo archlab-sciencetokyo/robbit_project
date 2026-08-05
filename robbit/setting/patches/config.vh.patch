@@ -19,7 +19,7 @@ index 2e2c20c..db01e58 100644
  
  // ram
 -`define IMEM_SIZE (32*1024) // instruction memory size in byte
-+`define IMEM_SIZE (64*1024) // instruction memory size in byte
++`define IMEM_SIZE (16*1024) // instruction memory size in byte
  `define DMEM_SIZE (16*1024) // data memory size in byte
  
  `define IMEM_ENTRIES (`IMEM_SIZE/4)

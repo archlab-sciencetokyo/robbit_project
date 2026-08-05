@@ -28,10 +28,6 @@ merge:
 	cp ./setting/new_files/main.xdc ./CFU-Proving-Ground/
 	cp ./setting/new_files/build.tcl ./CFU-Proving-Ground/
 	cp -r ./setting/new_files/Madgwick ./CFU-Proving-Ground/
-	@if [ ! -f "./CFU-Proving-Ground/app/my_printf.c" ]; then \
-		cp ./setting/new_files/my_printf.c ./CFU-Proving-Ground/app/; \
-		cp ./setting/new_files/my_printf.h ./CFU-Proving-Ground/app/; \
-	fi
 	@echo "Removing main.c..."
 	rm -f ./CFU-Proving-Ground/main.c
 	@echo "Applying patches..."

@@ -67,7 +67,7 @@ the `robbit` directory.
             └── setting/
                 ├── image/
                 ├── manual/
-                └── merge_file/
+                └── new_files/
 
 ## 2. robbit-esp
 
@@ -102,23 +102,40 @@ the `robbit-esp` directory.
 
 ## Libraries Requiring License Compliance
 
-- MadgwickAHRS library
-  - Provider: Arduino LLC
-  - Source: <https://github.com/arduino-libraries/MadgwickAHRS>
-  - Redistributed files:
-    - `robbit/setting/merge_file/MadgwickAHRS.c`
-    - `robbit/setting/merge_file/MadgwickAHRS.h`
+- Fusion / Madgwick algorithm
+  - Source: <https://github.com/xioTechnologies/Fusion>
+  - License: MIT License
   - Usage:
-    - The library is statically linked when compiling the source code for
-      both robbit and robbit-esp.
-    - Its header file is included by
-      `robbit/setting/merge_file/main.cpp` and `robbit-esp/robbit-esp.ino`,
-      and the library is statically linked at build time.
-  - License: GNU Lesser General Public License v2.1 or later
-  - The full license text is included in this repository:
-    [COPYING.LESSER](./robbit/setting/new_files/Madgwick/COPYING.LESSER).
-  - When reusing or redistributing code that uses this library, ensure that
-    you comply with the LGPL terms.
+    - `robbit/setting/new_files/Madgwick/` contains the minimal roll-only AHRS
+      wrapper used by robbit.
+    - `robbit-esp/robbit-esp.ino` embeds the corresponding minimal roll-only
+      AHRS implementation.
+  - Both implementations are adapted from Fusion. The MIT license notice is
+    included in the top-level [LICENSE](./LICENSE) and alongside the robbit
+    wrapper in
+    [robbit/setting/new_files/Madgwick/License.md](./robbit/setting/new_files/Madgwick/License.md).
+
+- ESP32_BleSerial
+  - Source: <https://github.com/avinabmalla/ESP32_BleSerial>
+  - License: MIT License
+  - Usage: `robbit-esp/robbit-esp.ino` uses this library for BLE serial
+    communication on ESP32-C3.
+  - Note: this repository keeps a patched ZIP archive for Arduino IDE
+    installation at
+    [robbit-esp/ESP32_BleSerial_fixed.zip](./robbit-esp/ESP32_BleSerial_fixed.zip).
+    The archive is based on the existing ESP32_BleSerial source code with small
+    compatibility fixes for the current Arduino-ESP32 environment. The
+    third-party MIT license notice is included in the top-level
+    [LICENSE](./LICENSE).
+
+- ElectronicCats / mpu6050
+  - Source: <https://github.com/ElectronicCats/mpu6050>
+  - License: MIT License
+  - Usage: `robbit-esp/robbit-esp.ino` uses this library as the interface to
+    the MPU-6050.
+  - The third-party MIT license notice is included in the top-level
+    [LICENSE](./LICENSE).
+
 
 ## Changelog
 

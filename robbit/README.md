@@ -74,7 +74,7 @@ bitstream is difficult.
 
 | Address | Description |
 |---|---|
-| `0x00000000`–`0x00007FFF` | 32 KiB instruction memory |
+| `0x00000000`–`0x00003FFF` | 16 KiB instruction memory |
 | `0x10000000`–`0x10003FFF` | 16 KiB data memory |
 | `0x20000000`–`0x2000FFFF` | 64 KiB video memory |
 | `0x30000000` | IMU acceleration Y, X |

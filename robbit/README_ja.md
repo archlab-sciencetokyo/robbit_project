@@ -63,7 +63,7 @@ robbitの開発は以下の手順を想定している。
 
 | addr   |  description                     |
 | -----------| -----------------------------|
-| 0x00000000 - 0x00007FFF | 32KiB Instruction Memory     |
+| 0x00000000 - 0x00003FFF | 16KiB Instruction Memory     |
 | 0x10000000 - 0x10003FFF | 16KiB Data Memory            |
 | 0x20000000 - 0x2000FFFF | 64KiB Video Memory    |
 | 0x30000000 | IMU Acceleration Y, X |

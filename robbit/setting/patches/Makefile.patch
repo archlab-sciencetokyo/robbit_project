@@ -20,7 +20,7 @@ index 2efae9f..a6ed54d 100644
  #TARGET := nexys_a7
  
  USE_HLS ?= 0
-@@ -18,13 +19,18 @@ USE_HLS ?= 0
+@@ -18,13 +19,14 @@ USE_HLS ?= 0
  .PHONY: build prog run clean
  all: prog build
  
@@ -32,12 +32,8 @@ index 2efae9f..a6ed54d 100644
  prog:
  	mkdir -p build
 -	$(GCC) -Os -march=rv32im -mabi=ilp32 -nostartfiles -Iapp -Tapp/link.ld -o build/main.elf app/crt0.s app/*.c *.c
-+	$(GPP) -Os -IMadgwick -Iapp -march=rv32im -mabi=ilp32 -c Madgwick/MadgwickAHRS.cpp -o build/MadgwickAHRS.o
-+	$(LINK) rcs build/libmadgwick.a build/MadgwickAHRS.o
-+	$(GPP) -Os -IMadgwick -Iapp -march=rv32im -mabi=ilp32 -c main.cpp -o build/main.o
-+	$(GPP) -Os -IMadgwick -Iapp -march=rv32im -mabi=ilp32 -nostartfiles -Tapp/link.ld \
-+		-o build/main.elf app/crt0.s app/*.c build/main.o -Lbuild -lmadgwick -lm
-+	rm -f build/MadgwickAHRS.o build/libmadgwick.a build/main.o
++	$(GPP) -Os -ffunction-sections -fdata-sections -fno-exceptions -fno-rtti -fno-unwind-tables -fno-asynchronous-unwind-tables -IMadgwick -Iapp -march=rv32im -mabi=ilp32 -nostartfiles -Wl,--gc-sections -Tapp/link.ld \
++		-o build/main.elf app/crt0.s app/st7789.c main.cpp Madgwick/MadgwickAHRS.cpp -lm
  	make initf
  
  imem_size =	$(shell grep -oP "\`define\s+IMEM_SIZE\s+\(\K[^)]*" config.vh | bc)

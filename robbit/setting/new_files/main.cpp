@@ -2,17 +2,12 @@
 /* robbit(Two-wheeled Self Balancing Car Project) since 2025-10 Copyright(c) 2025 Archlab. Science Tokyo                   */
 /* Released under the MIT license https://opensource.org/licenses/mit                                                      */
 /*                                                                                                                         */
-/* This program links to the MadgwickAHRS library licensed under the GNU Lesser General Public License v2.1 (LGPL v2.1) or */
-/* link to the MadgwickAHRS library licensed under later versions.                                                         */
-/*                                                                                                                         */
-/* The source code and licence terms for the MadgwickAHRS library are contained in the 'Madgwick' directory.               */
+/* This program links to the MIT-licensed Madgwick filter wrapper contained in the 'Madgwick' directory.                   */
 /***************************************************************************************************************************/
 
 #include <cstdint>
 #include <cmath>
-#include "my_printf.h"
 #include "st7789.h"
-#include "perf.h"
 #include "MadgwickAHRS.h"
 
 /******************************************************************************************/
@@ -48,8 +43,8 @@ int *const BUTTON_ADDR   = (int *)0x30000044;
 #define PWM_BASE      38   // Incremental PWM signal 
 #define V_MIN          0   // PWM Min
 #define V_MAX        110   // PWM Max (V_MAX + PWM_BASE is the real max)
-#define I_MAX        0.4   // Anti-windup 
-#define PWM_GAIN     1.0   // PWM signal magnitude
+#define I_MAX        0.4f  // Anti-windup
+#define PWM_GAIN     1.0f  // PWM signal magnitude
 #define STOPTHETA     50   // Motion Stop Angle
 #define LOOP_INIT    500   //  
 /******************************************************************************************/
@@ -57,29 +52,104 @@ int *const BUTTON_ADDR   = (int *)0x30000044;
 #define P_GAIN       1200  // Size of proportional element
 #define I_GAIN       3000  // Size of integral element
 #define D_GAIN         50  // Size of differential component
+#define LOOP_TORQ      20  // K_t compensation update interval
+#define T_GAIN        120  // Torque feedback gain
 /******************************************************************************************/
 typedef struct parameters
 {
     float Kp = P_GAIN;
     float Ki = I_GAIN;
     float Kd = D_GAIN;
-    float target = TARGET * 0.1; 
+    float target = TARGET * 0.1f;
     float Vmin = V_MIN;
     float Vmax = V_MAX;
+    float Kt = T_GAIN;
     float pwm_base = PWM_BASE;
+    int loop_torq = LOOP_TORQ;
 } Parameters;
+
+static int append_uint_dec(char *buf, unsigned int value)
+{
+    char tmp[10];
+    int len = 0;
+
+    if (value == 0) {
+        buf[0] = '0';
+        return 1;
+    }
+    while (value) {
+        tmp[len++] = (char)('0' + (value % 10));
+        value /= 10;
+    }
+    for (int i = 0; i < len; i++) buf[i] = tmp[len - 1 - i];
+    return len;
+}
+
+static int append_int_dec(char *buf, int value)
+{
+    int len = 0;
+    unsigned int magnitude;
+
+    if (value < 0) {
+        buf[len++] = '-';
+        magnitude = 0u - (unsigned int)value;
+    } else {
+        magnitude = (unsigned int)value;
+    }
+    return len + append_uint_dec(buf + len, magnitude);
+}
+
+static void format_int_line(char *buf, int value, int width)
+{
+    char tmp[12];
+    int len = append_int_dec(tmp, value);
+    int pos = 0;
+
+    while (pos + len < width) buf[pos++] = ' ';
+    for (int i = 0; i < len; i++) buf[pos++] = tmp[i];
+    buf[pos++] = '\n';
+    buf[pos] = '\0';
+}
+
+static void format_fixed2_line(char *buf, float value, int width)
+{
+    char tmp[16];
+    int len = 0;
+
+    if (value < 0.0f) {
+        tmp[len++] = '-';
+        value = -value;
+    }
+    unsigned int integer_part = (unsigned int)value;
+    unsigned int fraction_part =
+        (unsigned int)((value - (float)integer_part) * 100.0f + 0.5f);
+    if (fraction_part >= 100) {
+        integer_part++;
+        fraction_part -= 100;
+    }
+    len += append_uint_dec(tmp + len, integer_part);
+    tmp[len++] = '.';
+    tmp[len++] = (char)('0' + (fraction_part / 10));
+    tmp[len++] = (char)('0' + (fraction_part % 10));
+
+    int pos = 0;
+    while (pos + len < width) buf[pos++] = ' ';
+    for (int i = 0; i < len; i++) buf[pos++] = tmp[i];
+    buf[pos++] = '\n';
+    buf[pos] = '\0';
+}
 
 int main() {
     pg_lcd_reset();
     Madgwick MadgwickFilter; 
 
     Parameters parameter;
-    float roll, dt, P, I, D, preP;
-    float power, pwm;
+    float roll = 0.0f, dt, P = 0.0f, I = 0.0f, D = 0.0f, preP = 0.0f;
+    float power = 0.0f, pwm = 0.0f;
     int16_t ax, ay, az, gx, gy, gz;
 
     MadgwickFilter.begin((float)LOOP_HZ);
-    dt = 1.0 / (float)LOOP_HZ;
+    dt = 1.0f / (float)LOOP_HZ;
 
     unsigned int loops = 0;
     int init = 1;
@@ -88,8 +158,12 @@ int main() {
     unsigned int t1 = 1;
     unsigned int t2 = 1;
     volatile unsigned int button = 0;
-    unsigned int pwm_int;
+    unsigned int pwm_int = 0;
     int param_select = 1;
+    int pwm_sum = 0;
+    int loop_cnt_lim = 0;
+    float target_add = 0.0f;
+    float target_ref = parameter.target;
     
     while (1) {
         loops++;
@@ -111,13 +185,26 @@ int main() {
             gz = data >> 16;
 
             //calculation of roll
-            MadgwickFilter.updateIMU(-gz / 131.0, gy / 131.0, gx / 131.0,
-                                     -az / 16384.0, ay / 16384.0, ax / 16384.0);
+            MadgwickFilter.updateIMU(-gz / 131.0f, gy / 131.0f, gx / 131.0f,
+                                     -az / 16384.0f, ay / 16384.0f, ax / 16384.0f);
             roll = MadgwickFilter.getRoll();
         }
+
+        if (loop_cnt_lim >= parameter.loop_torq) {
+            float target_add_tmp =
+                target_add + parameter.Kt * pwm_sum * 0.000001f;
+            if (fabsf(target_add_tmp) < 8.0f) target_add = target_add_tmp;
+            pwm_sum = 0;
+            loop_cnt_lim = 0;
+        }
+
+        target_ref = parameter.target + target_add;
+        pwm_sum = (power < 0.0f) ?
+            pwm_sum - (int)pwm_int : pwm_sum + (int)pwm_int;
+        loop_cnt_lim++;
         
         // PID control
-        P = (parameter.target - roll) / 90.0;
+        P = (target_ref - roll) / 90.0f;
         if(fabsf(I + P * dt) < I_MAX)  I += P * dt;  // cap
         D = (P - preP) / dt;
         preP = P;
@@ -132,9 +219,13 @@ int main() {
         //motor control signal
         int motor_ctrl = 0;
         if (loops <  LOOP_INIT ||
-            roll < (parameter.target - STOPTHETA) || (parameter.target + STOPTHETA) < roll) {
+            roll < (target_ref - STOPTHETA) || (target_ref + STOPTHETA) < roll) {
             power = pwm = pwm_int = P = I = D = 0;
             motor_ctrl = 0;
+            target_add = 0.0f;
+            target_ref = parameter.target;
+            pwm_sum = 0;
+            loop_cnt_lim = 0;
         }
         else {
             motor_ctrl = (power < 0) ? 2 : 1;
@@ -160,28 +251,28 @@ int main() {
             }
 
             if (param_select==1) { ///// target
-                if     (button == 1) parameter.target -= 0.1; // 0.001;
-                else if(button == 2) parameter.target += 0.1; // 0.001;
+                if     (button == 1) parameter.target -= 0.1f; // 0.001;
+                else if(button == 2) parameter.target += 0.1f; // 0.001;
             }
             if (param_select==2) { ///// P
-                if     (button == 1) parameter.Kp = parameter.Kp * 0.98;
-                else if(button == 2) parameter.Kp = parameter.Kp * 1.02;
+                if     (button == 1) parameter.Kp = parameter.Kp * 0.98f;
+                else if(button == 2) parameter.Kp = parameter.Kp * 1.02f;
             }
             if (param_select==3) { ///// I
-                if     (button == 1) parameter.Ki = parameter.Ki * 0.98;
-                else if(button == 2) parameter.Ki = parameter.Ki * 1.02;
+                if     (button == 1) parameter.Ki = parameter.Ki * 0.98f;
+                else if(button == 2) parameter.Ki = parameter.Ki * 1.02f;
             }
             if (param_select==4) { ///// D
-                if     (button == 1) parameter.Kd = parameter.Kd * 0.98;
-                else if(button == 2) parameter.Kd = parameter.Kd * 1.02;
+                if     (button == 1) parameter.Kd = parameter.Kd * 0.98f;
+                else if(button == 2) parameter.Kd = parameter.Kd * 1.02f;
             }
             if (param_select==5) { ///// PWM_BASE
-                if     (button == 1) parameter.pwm_base -= 1.0;
-                else if(button == 2) parameter.pwm_base += 1.0;
+                if     (button == 1) parameter.pwm_base -= 1.0f;
+                else if(button == 2) parameter.pwm_base += 1.0f;
             }
             if (param_select==6) { ///// Vmax
-                if     (button == 1) parameter.Vmax -= 1.0;
-                else if(button == 2) parameter.Vmax += 1.0;
+                if     (button == 1) parameter.Vmax -= 1.0f;
+                else if(button == 2) parameter.Vmax += 1.0f;
             }
         }
 
@@ -207,45 +298,45 @@ int main() {
         }
         char buf[32];
 
-        pg_lcd_set_pos(13,0); sprintf_(buf, "%2d\n", param_select);    pg_lcd_prints(buf);
+        pg_lcd_set_pos(13,0); format_int_line(buf, param_select, 2);    pg_lcd_prints(buf);
         switch (loops % 13)
         {
         case 0:
             /* code */
-            pg_lcd_set_pos(8, 1); sprintf_(buf, "%7.2f\n",roll);    pg_lcd_prints(buf);
+            pg_lcd_set_pos(8, 1); format_fixed2_line(buf, roll, 7);    pg_lcd_prints(buf);
             break;
         case 1:
-            pg_lcd_set_pos(6, 2); sprintf_(buf, "%9.2f\n",  power); pg_lcd_prints(buf);
+            pg_lcd_set_pos(6, 2); format_fixed2_line(buf, power, 9); pg_lcd_prints(buf);
             break;
         case 2:
-            pg_lcd_set_pos(6, 3); sprintf_(buf, "%9.2f\n",  pwm);   pg_lcd_prints(buf);
+            pg_lcd_set_pos(6, 3); format_fixed2_line(buf, pwm, 9);   pg_lcd_prints(buf);
             break;
         case 3:
-            pg_lcd_set_pos(8, 5); sprintf_(buf, "%7.2f\n",parameter.target);pg_lcd_prints_color(buf, COLOR_CYAN);
+            pg_lcd_set_pos(8, 5); format_fixed2_line(buf, parameter.target, 7);pg_lcd_prints_color(buf, COLOR_CYAN);
             break;
         case 4:
-            pg_lcd_set_pos(8, 6); sprintf_(buf, "%7.2f\n",  parameter.Kp);  pg_lcd_prints_color(buf, COLOR_CYAN);
+            pg_lcd_set_pos(8, 6); format_fixed2_line(buf, parameter.Kp, 7);  pg_lcd_prints_color(buf, COLOR_CYAN);
             break;
         case 5:
-            pg_lcd_set_pos(8, 7); sprintf_(buf, "%7.2f\n",  parameter.Ki);  pg_lcd_prints_color(buf, COLOR_CYAN);
+            pg_lcd_set_pos(8, 7); format_fixed2_line(buf, parameter.Ki, 7);  pg_lcd_prints_color(buf, COLOR_CYAN);
             break;
         case 6:
-            pg_lcd_set_pos(8, 8); sprintf_(buf, "%7.2f\n",  parameter.Kd);  pg_lcd_prints_color(buf, COLOR_CYAN);
+            pg_lcd_set_pos(8, 8); format_fixed2_line(buf, parameter.Kd, 7);  pg_lcd_prints_color(buf, COLOR_CYAN);
             break;
         case 7:
-            pg_lcd_set_pos(8, 9); sprintf_(buf, "%7.2f\n",  parameter.pwm_base);pg_lcd_prints_color(buf, COLOR_YELLOW);
+            pg_lcd_set_pos(8, 9); format_fixed2_line(buf, parameter.pwm_base, 7);pg_lcd_prints_color(buf, COLOR_YELLOW);
             break;
         case 8:
-            pg_lcd_set_pos(8,10); sprintf_(buf, "%7.2f\n",  parameter.Vmax);  pg_lcd_prints_color(buf, COLOR_YELLOW);
+            pg_lcd_set_pos(8,10); format_fixed2_line(buf, parameter.Vmax, 7);  pg_lcd_prints_color(buf, COLOR_YELLOW);
             break;
         case 9:
-            pg_lcd_set_pos(5,11); sprintf_(buf, "%10d\n", loops);   pg_lcd_prints(buf);
+            pg_lcd_set_pos(5,11); format_int_line(buf, loops, 10);   pg_lcd_prints(buf);
             break;
         case 10:
-            pg_lcd_set_pos(5,12); sprintf_(buf, "%10d\n", timer);   pg_lcd_prints(buf);
+            pg_lcd_set_pos(5,12); format_int_line(buf, timer, 10);   pg_lcd_prints(buf);
             break;
         case 11:
-            pg_lcd_set_pos(5,13); sprintf_(buf, "%10d\n", (FREQ * 100000)/(t1 - t2)); pg_lcd_prints(buf);
+            pg_lcd_set_pos(5,13); format_int_line(buf, (FREQ * 100000)/(t1 - t2), 10); pg_lcd_prints(buf);
             break;
         case 12:
             pg_lcd_set_pos(2,14);

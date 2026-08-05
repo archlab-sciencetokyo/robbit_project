@@ -53,7 +53,7 @@ FPGAに実装するモジュールはすべてVerilog HDLで実装されてい�
             └── setting/
                ├── image
                 ├── manual
-                └── merge_file
+                └── new_files
 
 
 ## 2. robbit-esp
@@ -85,18 +85,34 @@ robbit-espフォルダ内には[開発マニュアル](./robbit-esp/manual/robbi
 
 ## ライセンスに注意が必要なライブラリ
 
-- MadgwickAHRS ライブラリ
-    - 提供元：Arduino LLC
-    - リンク：https://github.com/arduino-libraries/MadgwickAHRS
-    - 再配布箇所：
-        - robbit/setting/merge_file/MadgwickAHRS.c
-        - robbit/setting/merge_file/MadgwickAHRS.h
-    - 使用箇所：
-        - robbit、robbit-espともに、ソースコードのコンパイル時に静的リンクを使用し組み込む
-        - robbit/setting/merge_file/main.cpp、およびrobbit-esp/robbit-esp.inoにてヘッダファイルをincludeし、ビルド時に静的リンク
-    - ライセンス：GNU Lesser General Public License v2.1 or later
-    - ライセンス全文は本リポジトリに同梱（[COPYING.LESSER](./robbit/setting/new_files/Madgwick/COPYING.LESSER)）されています。
-    - ※このライブラリを使用しているコードの再利用・再配布時には、LGPLの条件にご注意ください。
+- Fusion / Madgwick algorithm
+  - 入手元: <https://github.com/xioTechnologies/Fusion>
+  - ライセンス: MIT License
+  - 用途:
+    - `robbit/setting/new_files/Madgwick/` に，robbit が使用する最小構成の
+      roll-only AHRS ラッパーを含めている。
+    - `robbit-esp/robbit-esp.ino` に，対応する最小構成の roll-only AHRS
+      実装を直接含めている。
+  - どちらも Fusion をもとにした実装である。ライセンス表記はトップ階層の
+    [LICENSE](./LICENSE) と
+    [robbit/setting/new_files/Madgwick/License.md](./robbit/setting/new_files/Madgwick/License.md)
+    に含めている。
+
+- avinabmalla / ESP32_BleSerial
+  - 入手元: <https://github.com/avinabmalla/ESP32_BleSerial>
+  - ライセンス: MIT License
+  - 用途: `robbit-esp/robbit-esp.ino` で ESP32-C3 の BLE Serial 通信に使用する。
+  - 備考: Arduino IDE で導入しやすいように，既存の ESP32_BleSerial ソースコードに
+    Arduino-ESP32 環境向けの小さな互換性修正を加えた ZIP を
+    [robbit-esp/ESP32_BleSerial_fixed.zip](./robbit-esp/ESP32_BleSerial_fixed.zip)
+    に保存している。第三者 MIT ライセンス表記はトップ階層の
+    [LICENSE](./LICENSE) にまとめている。
+
+- ElectronicCats / mpu6050
+  - 入手元: <https://github.com/ElectronicCats/mpu6050.git>
+  - ライセンス: MIT License
+  - 用途: `robbit-esp/robbit-esp.ino` で MPU-6050のインタフェースとして使用する。
+  - ライセンス表記はトップ階層の [LICENSE](./LICENSE) にまとめている。
 
 ## 更新履歴
 
