@@ -1,0 +1,35 @@
+diff --git a/top.v b/top.v
+--- a/top.v
++++ b/top.v
+@@ -1,10 +1,11 @@
++`timescale 1ns/1ps
+ /* CFU Proving Ground since 2025-02    Copyright(c) 2025 Archlab. Science Tokyo /
+ / Released under the MIT license https://opensource.org/licenses/mit           */
+ 
+ `default_nettype none
+ 
+ module top;
+-    reg clk   = 1; always #5 clk <= ~clk;
++    reg clk   = 1; always #6.25 clk <= ~clk;
+     reg rst_n = 0; initial #50 rst_n = 1;
+ 
+ //==============================================================================
+@@ -111,8 +112,18 @@
+ */
+ 
+     wire sda, scl, dc, res;
++    tri1 i2c_scl, i2c_sda;
+     main m0 (
+         .clk_i      (clk),
++        .locked_i   (rst_n),
++        .scl        (i2c_scl),
++        .sda        (i2c_sda),
++        .motor_stby (),
++        .motor_ain1 (),
++        .motor_ain2 (),
++        .motor_pwma (),
++        .button     (2'b00),
++        .led_o      (),
+         .st7789_SDA (sda),
+         .st7789_SCL (scl),
+         .st7789_DC  (dc),

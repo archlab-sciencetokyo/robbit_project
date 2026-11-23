@@ -7,7 +7,7 @@
 /* The Madgwick class below is embedded directly in this sketch so robbit-esp no longer depends on the                     */
 /* GPLv3-licensed arduino-libraries/MadgwickAHRS (https://github.com/arduino-libraries/MadgwickAHRS).                      */
 /* Its AHRS algorithm is instead adapted from xioTechnologies/Fusion (FusionAhrs.c), matching the wrapper                  */
-/* used by robbit in robbit/setting/new_files/Madgwick.                                                                    */
+/* used by robbit in robbit-cmod/setting/new_files/Madgwick and robbit-tang/setting/new_files/Madgwick.                       */
 /***************************************************************************************************************************/
 
 #include <Wire.h>

@@ -3,6 +3,7 @@
 **robbit_project**は、マイコンまたはFPGAを活用する扱いやすいtwo-wheeled self-balancing robot(TW-SBR)を作成するプロジェクトである。
 TW-SBRは2輪のタイヤを制御し、車体を傾かせることで自立を可能にするロボットである。
 FPGAを活用するTW-SBRは**robbit**、マイコンを活用するTW-SBRは**robbit-esp**と呼ばれる。
+FPGA版には、Cmod A7-35Tを使用する**robbit-cmod**と、Tang Nano 20Kを使用する**robbit-tang**がある。
 
 ## 1. robbit
 
@@ -18,8 +19,8 @@ FPGAを活用するTW-SBRは**robbit**、マイコンを活用するTW-SBRは**r
 
 <table>
     <tr>
-        <td><img src="./robbit/setting/image/bcar-structure-front.JPG" alt="画像1" width="200"></td>
-        <td><img src="./robbit/setting/image/bcar-structure-side.JPG" alt="画像2" width="200"></td>
+        <td><img src="./robbit-cmod/setting/image/bcar-structure-front.JPG" alt="画像1" width="200"></td>
+        <td><img src="./robbit-cmod/setting/image/bcar-structure-side.JPG" alt="画像2" width="200"></td>
 </table>
 
 FPGAに実装するモジュールはすべてVerilog HDLで実装されている。
@@ -41,14 +42,21 @@ FPGAに実装するモジュールはすべてVerilog HDLで実装されてい�
 
 ###  1.4. robbit プロジェクト構造
 
-**robbit**の開発を行う場合は[robbitフォルダ](./robbit/)内を参照してほしい。
-また、robbitフォルダ内には、[開発マニュアル](./robbit/setting/manual/robbit_manual.pdf)や
-[システムマニュアル](./robbit/setting/manual/robbit_system_manual.pdf)があるので、そちらを参考にして開発を進めてほしい。
-さらなる詳細は、robbitフォルダ内のREADMEを参照してほしい
+**robbit-cmod**の開発を行う場合は[robbit-cmodフォルダ](./robbit-cmod/)内を参照してほしい。
+また、robbit-cmodフォルダ内には、[開発マニュアル](./robbit-cmod/setting/manual/robbit_manual.pdf)や
+[システムマニュアル](./robbit-cmod/setting/manual/robbit_system_manual.pdf)があるので、そちらを参考にして開発を進めてほしい。
+さらなる詳細は、robbit-cmodフォルダ内のREADMEを参照してほしい。
+Tang Nano 20K版の開発については、[robbit-tangフォルダ](./robbit-tang/)内の[README](./robbit-tang/README_ja.md)を参照してほしい。
 
     .
     └── robbit_project/
-        └── robbit/   <----------------- 参照フォルダ
+        ├── robbit-cmod/   <----------------- Cmod A7-35T版
+        │   ├── CFU-Proving-Ground/
+        │   └── setting/
+        │       ├── image
+        │       ├── manual
+        │       └── new_files
+        └── robbit-tang/   <----------------- Tang Nano 20K版
             ├── CFU-Proving-Ground/
             └── setting/
                ├── image
@@ -89,13 +97,15 @@ robbit-espフォルダ内には[開発マニュアル](./robbit-esp/manual/robbi
   - 入手元: <https://github.com/xioTechnologies/Fusion>
   - ライセンス: MIT License
   - 用途:
-    - `robbit/setting/new_files/Madgwick/` に，robbit が使用する最小構成の
+    - `robbit-cmod/setting/new_files/Madgwick/` と
+      `robbit-tang/setting/new_files/Madgwick/` に，robbit が使用する最小構成の
       roll-only AHRS ラッパーを含めている。
     - `robbit-esp/robbit-esp.ino` に，対応する最小構成の roll-only AHRS
       実装を直接含めている。
   - どちらも Fusion をもとにした実装である。ライセンス表記はトップ階層の
     [LICENSE](./LICENSE) と
-    [robbit/setting/new_files/Madgwick/License.md](./robbit/setting/new_files/Madgwick/License.md)
+    [robbit-cmod/setting/new_files/Madgwick/License.md](./robbit-cmod/setting/new_files/Madgwick/License.md) と
+    [robbit-tang/setting/new_files/Madgwick/License.md](./robbit-tang/setting/new_files/Madgwick/License.md)
     に含めている。
 
 - avinabmalla / ESP32_BleSerial

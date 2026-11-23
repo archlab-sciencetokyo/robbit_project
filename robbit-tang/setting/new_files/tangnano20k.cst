@@ -1,0 +1,59 @@
+// Tang Nano 20K / GW2AR-LV18QN88C8/I7
+// Top module: tangnano20k_top
+// All assigned interfaces use 3.3 V I/O banks.
+
+// On-board 27 MHz oscillator
+IO_LOC "clk_i" 4;
+IO_PORT "clk_i" IO_TYPE=LVCMOS33;
+
+IO_LOC "led_o" 15;
+IO_PORT "led_o" IO_TYPE=LVCMOS33;
+
+// MPU6050 I2C: external pull-ups must be connected to 3.3 V.
+IO_LOC "i2c_scl" 74;
+IO_PORT "i2c_scl" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+IO_LOC "i2c_sda" 73;
+IO_PORT "i2c_sda" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
+
+// ST7789 mini display. These pins are shared with the board RGB-LCD connector.
+IO_LOC "st7789_SDA" 86;
+IO_PORT "st7789_SDA" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "st7789_SCL" 79;
+IO_PORT "st7789_SCL" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "st7789_DC" 85;
+IO_PORT "st7789_DC" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "st7789_RES" 75;
+IO_PORT "st7789_RES" IO_TYPE=LVCMOS33 DRIVE=8;
+
+// Parameter buttons.  Assign the two pins used by the robot wiring here.
+// The RTL expects active-high signals: use external pull-down resistors, or
+// invert active-low buttons in tangnano20k_top.v before connecting to main.
+// Example (replace <pin-number> with the actual Tang Nano 20K package pin):
+IO_LOC "button[0]" 87;
+IO_PORT "button[0]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+IO_LOC "button[1]" 88;
+IO_PORT "button[1]" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;
+
+IO_LOC "motor_stby" 56;
+IO_PORT "motor_stby" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "motor_ain1" 41;
+IO_PORT "motor_ain1" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "motor_ain2" 42;
+IO_PORT "motor_ain2" IO_TYPE=LVCMOS33 DRIVE=8;
+IO_LOC "motor_pwma" 80;
+IO_PORT "motor_pwma" IO_TYPE=LVCMOS33 DRIVE=8;
+
+// -----------------------------------------------------------------------------
+// CPU floorplan constraints
+// -----------------------------------------------------------------------------
+
+//INS_LOC "u_main/cpu/xreg/ram_ram_0_0_s" BSRAM_R10[7];
+//INS_LOC "u_main/cpu/xreg/ram_ram_0_0_s0" BSRAM_R10[8];
+
+// Place the EX critical-path logic in a region near the register file.
+// Do not use "exclusive" initially.
+// GROUP cpu_ex_critical = { "u_main/cpu/IdEx_src1_*" "u_main/cpu/IdEx_src2_*" "u_main/cpu/Ex_src1_*" "u_main/cpu/Ex_src2_*" "u_main/cpu/alu/*" "u_main/cpu/ExMa_rslt_*" };
+// GRP_LOC cpu_ex_critical R[8:25]C[20:42];
+//GROUP cpu_alu_critical = { "u_main/cpu/alu/*" "u_main/cpu/ExMa_rslt_*" };
+//GRP_LOC cpu_alu_critical R[18:24]C[34:42];
+

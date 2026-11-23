@@ -1,3 +1,7 @@
-[submodule "robbit/setting/CFU-Proving-Ground"]
-	path = robbit/CFU-Proving-Ground
+[submodule "robbit-cmod/CFU-Proving-Ground"]
+	path = robbit-cmod/CFU-Proving-Ground
 	url = https://github.com/archlab-sciencetokyo/CFU-Proving-Ground.git
+[submodule "robbit-tang/CFU-Proving-Ground"]
+	path = robbit-tang/CFU-Proving-Ground
+	url = https://github.com/archlab-sciencetokyo/CFU-Proving-Ground.git
+	branch = gowin

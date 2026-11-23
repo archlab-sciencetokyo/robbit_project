@@ -1,8 +1,8 @@
-# robbit
+# robbit-cmod
 
 [日本語版はこちら / Read this document in Japanese](./README_ja.md)
 
-**robbit** is an accessible two-wheeled self-balancing robot that uses an
+**robbit-cmod** is an accessible two-wheeled self-balancing robot that uses an
 FPGA.
 
 It is developed using the open-source **CFU Proving Ground** development
@@ -16,8 +16,8 @@ For details about **CFU Proving Ground**, see
 
 <table>
     <tr>
-        <td><img src="setting/image/bcar-structure-front.JPG" alt="Front view of robbit" width="200"></td>
-        <td><img src="setting/image/bcar-structure-side.JPG" alt="Side view of robbit" width="200"></td>
+        <td><img src="setting/image/bcar-structure-front.JPG" alt="Front view of robbit-cmod" width="200"></td>
+        <td><img src="setting/image/bcar-structure-side.JPG" alt="Side view of robbit-cmod" width="200"></td>
     </tr>
 </table>
 
@@ -42,14 +42,14 @@ The following components are used to assemble robbit. Prices are as of August
 
 ## Development Workflow
 
-The intended robbit development workflow is:
+The intended robbit-cmod development workflow is:
 
 1. Assemble robbit.
 2. Program the device (generate the bitstream and binary, then configure it).
 3. Verify its operation.
 4. Tune the parameters.
 
-When developing robbit using this workflow, refer to
+When developing robbit-cmod using this workflow, refer to
 [**robbit_manual_en.pdf**](./setting/manual/robbit_manual_en.pdf) and
 [**robbit_system_manual_en.pdf**](./setting/manual/robbit_system_manual_en.pdf) in
 the `setting/manual` directory.
@@ -59,9 +59,9 @@ in **robbit_manual_en.pdf**. After verifying that the robot operates correctly,
 use **robbit_system_manual_en.pdf** as a reference while tuning the parameters.
 
 - [robbit_manual_en.pdf](./setting/manual/robbit_manual_en.pdf): Assembly and
-  development procedures for robbit
+  development procedures for robbit-cmod
 - [robbit_system_manual_en.pdf](./setting/manual/robbit_system_manual_en.pdf):
-  Control methods implemented in robbit
+  Control methods implemented in robbit-cmod
 
 ### If Operation Verification Fails
 

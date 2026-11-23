@@ -1,6 +1,6 @@
-# robbit
+# robbit-cmod
 
-**robbit**はFPGAを活用する扱いやすいtwo-wheeled self-balancing robotである。
+**robbit-cmod**はFPGAを活用する扱いやすいtwo-wheeled self-balancing robotである。
 
 これは、**CFU Proving Ground**というオープンソースの開発環境と**Cmod A7-35T** FPGAボードを使用して開発されている。  
 

@@ -1,0 +1,12 @@
+diff --git a/app/link.ld b/app/link.ld
+--- a/app/link.ld
++++ b/app/link.ld
+@@ -5,7 +5,7 @@
+ ENTRY(_start)
+ 
+ MEMORY {
+-    imem : ORIGIN = 0x00000000, LENGTH = 0x00008000
++    imem : ORIGIN = 0x00000000, LENGTH = 0x00004000
+     dmem : ORIGIN = 0x10000000, LENGTH = 0x00004000
+ }
+ 

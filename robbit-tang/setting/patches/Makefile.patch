@@ -1,0 +1,37 @@
+diff --git a/Makefile b/Makefile
+--- a/Makefile
++++ b/Makefile
+@@ -40,14 +40,15 @@
+ .PHONY: build prog run bit conf init clean
+ all: prog build
+ 
+-build:
++build: prog
+ 	$(RTLSIM) --binary --trace --top-module top --Wno-WIDTHTRUNC --Wno-WIDTHEXPAND -o top *.v
+ 	gcc -O2 dispemu/dispemu.c -o build/dispemu -lcairo -lX11
+ 
+ prog:
+ 	mkdir -p build
+-	$(GCC) -Os -march=rv32im -mabi=ilp32 -nostartfiles -Iapp -Tapp/link.ld -o build/main.elf app/crt0.s app/*.c *.c
+-	make initf
++	$(GPP) -Os -ffunction-sections -fdata-sections -fno-exceptions -fno-rtti -fno-unwind-tables -fno-asynchronous-unwind-tables -IMadgwick -Iapp -march=rv32im -mabi=ilp32 -nostartfiles -Wl,--gc-sections -Tapp/link.ld \
++		-o build/main.elf app/crt0.s app/st7789.c main.cpp Madgwick/MadgwickAHRS.cpp -lm
++	$(MAKE) initf
+ 
+ imem_size =	$(shell grep -oP "\`define\s+IMEM_SIZE\s+\(\K[^)]*" config.vh | bc)
+ dmem_size =	$(shell grep -oP "\`define\s+DMEM_SIZE\s+\(\K[^)]*" config.vh | bc)
+@@ -179,13 +180,7 @@
+ 	$(RTLSIM) --binary --trace --top-module top -DUSE_HLS -Icfu --Wno-TIMESCALEMOD --Wno-WIDTHTRUNC --Wno-WIDTHEXPAND -o top *.v $$tmp_files
+ 
+ init:
+-	@if [ "$(TARGET)" = "tangnano20k" ]; then \
+-		cp constr/tangnano20k.cst main.cst; \
+-		cp constr/tangnano20k.sdc main.sdc; \
+-	else \
+-		cp constr/$(TARGET).xdc main.xdc; \
+-	fi
+-	cp constr/build_$(TARGET).tcl build.tcl
++	$(MAKE) -C .. init
+ 
+ clean:
+ 	rm -rf obj_dir rvcpu-32im* vivado* gowin .Xil vitis*

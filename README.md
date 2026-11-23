@@ -7,6 +7,8 @@ self-balancing robot (TW-SBR) using either a microcontroller or an FPGA.
 A TW-SBR balances itself by controlling its two wheels and tilting its body.
 The FPGA-based TW-SBR is called **robbit**, while the microcontroller-based
 TW-SBR is called **robbit-esp**.
+The FPGA implementations are **robbit-cmod**, using the Cmod A7-35T, and
+**robbit-tang**, using the Tang Nano 20K.
 
 ## 1. robbit
 
@@ -18,15 +20,15 @@ system easier to develop.
 
 ### 1.1. robbit Architecture
 
-The photos below show **robbit**. The upper part of the chassis contains the
+The photos below show **robbit-tang**. The upper part of the chassis contains the
 FPGA board, sensors, display, motor driver, and other components. The lower
 part contains the battery, geared motors, wheels, and other components that
 provide propulsion.
 
 <table>
     <tr>
-        <td><img src="./robbit/setting/image/bcar-structure-front.JPG" alt="Front view of robbit" width="200"></td>
-        <td><img src="./robbit/setting/image/bcar-structure-side.JPG" alt="Side view of robbit" width="200"></td>
+        <td><img src="./robbit-tang/setting/image/bcar-structure-front.JPG" alt="Front view of robbit-tang" width="200"></td>
+        <td><img src="./robbit-tang/setting/image/bcar-structure-side.JPG" alt="Side view of robbit-tang" width="200"></td>
     </tr>
 </table>
 
@@ -40,8 +42,10 @@ development through improving motion with PID control.
 
 **robbit** is designed for ease of development by using the open-source
 [CFU Proving Ground](https://github.com/archlab-sciencetokyo/CFU-Proving-Ground)
-framework. It costs slightly less than JPY 20,000 to assemble, making it more
-affordable than existing FPGA-based self-balancing robot development kits.
+framework. **robbit-tang** uses its
+[gowin branch](https://github.com/archlab-sciencetokyo/CFU-Proving-Ground/tree/gowin)
+and Gowin EDA. Assembly costs depend on the FPGA board; inexpensive components
+keep costs low.
 The FPGA board is also removable, so teams can further reduce costs by sharing
 one FPGA board among multiple developers.
 
@@ -54,15 +58,29 @@ floor can make the challenge even more interesting.
 
 ### 1.4. robbit Project Structure
 
-To develop **robbit**, see the [robbit directory](./robbit/). The directory
-also contains a [development manual](./robbit/setting/manual/robbit_manual_en.pdf)
-and a [system manual](./robbit/setting/manual/robbit_system_manual_en.pdf).
+To develop **robbit-cmod**, see the [robbit-cmod directory](./robbit-cmod/).
+It contains a [development manual](./robbit-cmod/setting/manual/robbit_manual_en.pdf)
+and a [system manual](./robbit-cmod/setting/manual/robbit_system_manual_en.pdf).
+For further details, see its [README](./robbit-cmod/README.md).
+
+To develop **robbit-tang**, see the [robbit-tang directory](./robbit-tang/). The directory
+also contains a [development manual](./robbit-tang/setting/manual/robbit_manual_en.pdf)
+and a [system manual](./robbit-tang/setting/manual/robbit_system_manual_en.pdf).
 Refer to these documents as you work. For further details, see the README in
-the `robbit` directory.
+the `robbit-tang` directory.
+
+See the [Japanese README](./robbit-tang/README_ja.md) for Tang Nano 20K
+setup, build, and programming instructions.
 
     .
     └── robbit_project/
-        └── robbit/   <----------------- Reference directory
+        ├── robbit-cmod/   <------------ Cmod A7-35T
+        │   ├── CFU-Proving-Ground/
+        │   └── setting/
+        │       ├── image/
+        │       ├── manual/
+        │       └── new_files/
+        └── robbit-tang/   <------------ Tang Nano 20K
             ├── CFU-Proving-Ground/
             └── setting/
                 ├── image/
@@ -106,14 +124,16 @@ the `robbit-esp` directory.
   - Source: <https://github.com/xioTechnologies/Fusion>
   - License: MIT License
   - Usage:
-    - `robbit/setting/new_files/Madgwick/` contains the minimal roll-only AHRS
+    - `robbit-cmod/setting/new_files/Madgwick/` and
+      `robbit-tang/setting/new_files/Madgwick/` contain the minimal roll-only AHRS
       wrapper used by robbit.
     - `robbit-esp/robbit-esp.ino` embeds the corresponding minimal roll-only
       AHRS implementation.
   - Both implementations are adapted from Fusion. The MIT license notice is
     included in the top-level [LICENSE](./LICENSE) and alongside the robbit
     wrapper in
-    [robbit/setting/new_files/Madgwick/License.md](./robbit/setting/new_files/Madgwick/License.md).
+    [robbit-cmod/setting/new_files/Madgwick/License.md](./robbit-cmod/setting/new_files/Madgwick/License.md)
+    and [robbit-tang/setting/new_files/Madgwick/License.md](./robbit-tang/setting/new_files/Madgwick/License.md).
 
 - ESP32_BleSerial
   - Source: <https://github.com/avinabmalla/ESP32_BleSerial>
