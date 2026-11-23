@@ -83,8 +83,8 @@ diff --git a/main.v b/main.v
 +    reg [31:0] r_dmem_addr = 0;
 +
 +    wire [31:0] r_dmem_addr_w = r_dmem_addr;
-+    
-+    always@(posedge clk) begin 
++
++    always@(posedge clk) begin
 +        r_dmem_addr <= dmem_addr;
 +    end
 +
@@ -108,7 +108,7 @@ diff --git a/main.v b/main.v
 +
 +    wire [31:0] w_mmio_data;
 +    mmio_control mmio(
-+        .clk_i          (clk),             
++        .clk_i          (clk),
 +        .rst_i          (rst),
 +        .button_i       (button),
 +        .r_dmem_addr_i  (r_dmem_addr_w),
@@ -123,16 +123,16 @@ diff --git a/main.v b/main.v
 +    wire pwm_we = r_mmio_dbus_we && (r_mmio_dbus_addr == 32'h3000_0040);
 +    wire [31:0] pwm_ctrl = r_mmio_dbus_wdata;
 +    tb6612fng tb6612fng (
-+        .clk_i              (clk            ), 
-+        .we_i               (pwm_we         ), 
-+        .ctrl_i             (pwm_ctrl       ), 
-+        .stby_o             (motor_stby     ), 
-+        .in1_o              (motor_ain1     ), 
-+        .in2_o              (motor_ain2     ), 
-+        .pwm_o              (motor_pwma     )    
++        .clk_i              (clk            ),
++        .we_i               (pwm_we         ),
++        .ctrl_i             (pwm_ctrl       ),
++        .stby_o             (motor_stby     ),
++        .in1_o              (motor_ain1     ),
++        .in2_o              (motor_ain2     ),
++        .pwm_o              (motor_pwma     )
 +    );
 +
-+    
++
 +    reg                         rdata_sel = 0;
      always @(posedge clk) rdata_sel <= dbus_addr[30];
 -    assign dbus_rdata = (rdata_sel) ? perf_rdata : dmem_rdata;
@@ -195,11 +195,11 @@ diff --git a/main.v b/main.v
 -    wire [15:0] vmem_addr  = dbus_addr[15:0];
 -    wire  [2:0] vmem_wdata = dbus_wdata[2:0];
 +        .clk_i  (clk),         // input  wire
-+        .we_i   (dmem_we),     // input  wire                  
-+        .addr_i (dmem_addr),   // input  wire [ADDR_WIDTH-1:0] 
-+        .wdata_i(dmem_wdata),  // input  wire [DATA_WIDTH-1:0] 
-+        .wstrb_i(dmem_wstrb),  // input  wire [STRB_WIDTH-1:0] 
-+        .rdata_o(dmem_rdata)   // output reg  [DATA_WIDTH-1:0] 
++        .we_i   (dmem_we),     // input  wire
++        .addr_i (dmem_addr),   // input  wire [ADDR_WIDTH-1:0]
++        .wdata_i(dmem_wdata),  // input  wire [DATA_WIDTH-1:0]
++        .wstrb_i(dmem_wstrb),  // input  wire [STRB_WIDTH-1:0]
++        .rdata_o(dmem_rdata)   // output reg  [DATA_WIDTH-1:0]
 +    );
 +
 +    wire vmem_we = dbus_we & (dbus_addr[29]) & !(dbus_addr[28]);

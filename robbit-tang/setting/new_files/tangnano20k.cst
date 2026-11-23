@@ -16,13 +16,13 @@ IO_LOC "i2c_sda" 73;
 IO_PORT "i2c_sda" IO_TYPE=LVCMOS33 PULL_MODE=NONE DRIVE=8;
 
 // ST7789 mini display. These pins are shared with the board RGB-LCD connector.
-IO_LOC "st7789_SDA" 86;
+IO_LOC "st7789_SDA" 71;
 IO_PORT "st7789_SDA" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "st7789_SCL" 79;
+IO_LOC "st7789_SCL" 72;
 IO_PORT "st7789_SCL" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "st7789_DC" 85;
+IO_LOC "st7789_DC" 52;
 IO_PORT "st7789_DC" IO_TYPE=LVCMOS33 DRIVE=8;
-IO_LOC "st7789_RES" 75;
+IO_LOC "st7789_RES" 53;
 IO_PORT "st7789_RES" IO_TYPE=LVCMOS33 DRIVE=8;
 
 // Parameter buttons.  Assign the two pins used by the robot wiring here.

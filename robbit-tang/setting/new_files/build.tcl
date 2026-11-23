@@ -153,5 +153,6 @@ set_option -include_path $top_dir
 set_option -verilog_std v2001
 set_option -looplimit 100000
 set_option -output_base_name main
+set_option -use_sspi_as_gpio 1
 
 run all
