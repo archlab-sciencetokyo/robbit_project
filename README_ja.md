@@ -43,8 +43,8 @@ FPGAに実装するモジュールはすべてVerilog HDLで実装されてい�
 ###  1.4. robbit プロジェクト構造
 
 **robbit-cmod**の開発を行う場合は[robbit-cmodフォルダ](./robbit-cmod/)内を参照してほしい。
-また、robbit-cmodフォルダ内には、[開発マニュアル](./robbit-cmod/setting/manual/robbit_manual.pdf)や
-[システムマニュアル](./robbit-cmod/setting/manual/robbit_system_manual.pdf)があるので、そちらを参考にして開発を進めてほしい。
+また、robbit-cmodフォルダ内には、[開発マニュアル](./robbit-cmod/setting/manual/robbit-cmod_manual.pdf)や
+[システムマニュアル](./robbit-cmod/setting/manual/robbit-cmod_system.pdf)があるので、そちらを参考にして開発を進めてほしい。
 さらなる詳細は、robbit-cmodフォルダ内のREADMEを参照してほしい。
 Tang Nano 20K版の開発については、[robbit-tangフォルダ](./robbit-tang/)内の[README](./robbit-tang/README_ja.md)を参照してほしい。
 

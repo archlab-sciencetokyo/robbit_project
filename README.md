@@ -59,13 +59,13 @@ floor can make the challenge even more interesting.
 ### 1.4. robbit Project Structure
 
 To develop **robbit-cmod**, see the [robbit-cmod directory](./robbit-cmod/).
-It contains a [development manual](./robbit-cmod/setting/manual/robbit_manual_en.pdf)
-and a [system manual](./robbit-cmod/setting/manual/robbit_system_manual_en.pdf).
+It contains a [development manual](./robbit-cmod/setting/manual/robbit-cmod_manual_en.pdf)
+and a [system manual](./robbit-cmod/setting/manual/robbit-cmod_system_en.pdf).
 For further details, see its [README](./robbit-cmod/README.md).
 
 To develop **robbit-tang**, see the [robbit-tang directory](./robbit-tang/). The directory
-also contains a [development manual](./robbit-tang/setting/manual/robbit_manual_en.pdf)
-and a [system manual](./robbit-tang/setting/manual/robbit_system_manual_en.pdf).
+also contains a [development manual](./robbit-tang/setting/manual/robbit-tang_manual_en.pdf)
+and a [system manual](./robbit-tang/setting/manual/robbit-tang_system_en.pdf).
 Refer to these documents as you work. For further details, see the README in
 the `robbit-tang` directory.
 

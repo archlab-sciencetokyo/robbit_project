@@ -44,15 +44,15 @@ robbitの開発は以下の手順を想定している。
 3. 動作確認
 4. パラメータチューニング
 
-上記の手順でrobbitの開発を行う際は、./setting/manualフォルダ内にある[**robbit_manual.pdf**](./setting/manual/robbit_manual.pdf)と
-[**robbit_system_manual.pdf**](./setting/manual/robbit_system_manual.pdf)を参考にする。
+上記の手順でrobbitの開発を行う際は、./setting/manualフォルダ内にある[**robbit-cmod_manual.pdf**](./setting/manual/robbit-cmod_manual.pdf)と
+[**robbit-cmod_system.pdf**](./setting/manual/robbit-cmod_system.pdf)を参考にする。
 
-まずは、**robbit_manual.pdf**に記載されている手順に沿ってrobbitの組み立てと動作確認を行うと良い。
+まずは、**robbit-cmod_manual.pdf**に記載されている手順に沿ってrobbitの組み立てと動作確認を行うと良い。
 
-動作確認まで終えることができたら、**robbit_system_manual.pdf**も参考にしながら、パラメータチューニングに取り組むことをお勧めする。
+動作確認まで終えることができたら、**robbit-cmod_system.pdf**も参考にしながら、パラメータチューニングに取り組むことをお勧めする。
 
-- [robbit_manual.pdf](./setting/manual/robbit_manual.pdf) : robbitの組み立て手順と開発手順が示されている
-- [robbit_system_manual.pdf](./setting/manual/robbit_system_manual.pdf) : robbitに実装されている制御手法が示されている
+- [robbit-cmod_manual.pdf](./setting/manual/robbit-cmod_manual.pdf) : robbitの組み立て手順と開発手順が示されている
+- [robbit-cmod_system.pdf](./setting/manual/robbit-cmod_system.pdf) : robbitに実装されている制御手法が示されている
 
 ### 動作確認がうまくいかないとき
 

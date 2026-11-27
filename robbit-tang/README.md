@@ -51,17 +51,17 @@ The intended robbit-tang development workflow is:
 4. Tune the parameters.
 
 When developing robbit-tang using this workflow, refer to
-[**robbit_manual_en.pdf**](./setting/manual/robbit_manual_en.pdf) and
-[**robbit_system_manual_en.pdf**](./setting/manual/robbit_system_manual_en.pdf) in
+[**robbit-tang_manual_en.pdf**](./setting/manual/robbit-tang_manual_en.pdf) and
+[**robbit-tang_system_en.pdf**](./setting/manual/robbit-tang_system_en.pdf) in
 the `setting/manual` directory.
 
 We recommend starting with the assembly and operation-verification procedures
-in **robbit_manual_en.pdf**. After verifying that the robot operates correctly,
-use **robbit_system_manual_en.pdf** as a reference while tuning the parameters.
+in **robbit-tang_manual_en.pdf**. After verifying that the robot operates correctly,
+use **robbit-tang_system_en.pdf** as a reference while tuning the parameters.
 
-- [robbit_manual_en.pdf](./setting/manual/robbit_manual_en.pdf): Assembly and
+- [robbit-tang_manual_en.pdf](./setting/manual/robbit-tang_manual_en.pdf): Assembly and
   development procedures for robbit-tang
-- [robbit_system_manual_en.pdf](./setting/manual/robbit_system_manual_en.pdf):
+- [robbit-tang_system_en.pdf](./setting/manual/robbit-tang_system_en.pdf):
   Control methods implemented in robbit-tang
 
 ### Building and Programming

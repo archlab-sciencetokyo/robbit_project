@@ -46,15 +46,15 @@ robbit-tangの開発は以下の手順を想定している。
 3. 動作確認
 4. パラメータチューニング
 
-上記の手順でrobbit-tangの開発を行う際は、./setting/manualフォルダ内にある[**robbit_manual.pdf**](./setting/manual/robbit_manual.pdf)と
-[**robbit_system_manual.pdf**](./setting/manual/robbit_system_manual.pdf)を参考にする。
+上記の手順でrobbit-tangの開発を行う際は、./setting/manualフォルダ内にある[**robbit-tang_manual.pdf**](./setting/manual/robbit-tang_manual.pdf)と
+[**robbit-tang_system.pdf**](./setting/manual/robbit-tang_system.pdf)を参考にする。
 
-まずは、**robbit_manual.pdf**に記載されている手順に沿ってrobbit-tangの組み立てと動作確認を行うと良い。
+まずは、**robbit-tang_manual.pdf**に記載されている手順に沿ってrobbit-tangの組み立てと動作確認を行うと良い。
 
-動作確認まで終えることができたら、**robbit_system_manual.pdf**も参考にしながら、パラメータチューニングに取り組むことをお勧めする。
+動作確認まで終えることができたら、**robbit-tang_system.pdf**も参考にしながら、パラメータチューニングに取り組むことをお勧めする。
 
-- [robbit_manual.pdf](./setting/manual/robbit_manual.pdf) : robbit-tangの組み立て手順と開発手順が示されている
-- [robbit_system_manual.pdf](./setting/manual/robbit_system_manual.pdf) : robbit-tangに実装されている制御手法が示されている
+- [robbit-tang_manual.pdf](./setting/manual/robbit-tang_manual.pdf) : robbit-tangの組み立て手順と開発手順が示されている
+- [robbit-tang_system.pdf](./setting/manual/robbit-tang_system.pdf) : robbit-tangに実装されている制御手法が示されている
 
 ### プログラムの生成と書き込み
 
