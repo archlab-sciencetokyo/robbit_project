@@ -281,7 +281,7 @@ int main() {
         if (init) {
             init = 0;
             pg_lcd_set_pos(0, 0);
-            pg_lcd_prints_color("Self-BCar v3\n", COLOR_MAGENTA);
+            pg_lcd_prints_color("robbit v1\n", COLOR_MAGENTA);
             pg_lcd_prints("roll\n");
             pg_lcd_prints("power\n");
             pg_lcd_prints("PWM\n");

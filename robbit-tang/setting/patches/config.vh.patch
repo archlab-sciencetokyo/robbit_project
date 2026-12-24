@@ -1,12 +1,13 @@
 diff --git a/config.vh b/config.vh
 --- a/config.vh
 +++ b/config.vh
-@@ -8,17 +8,17 @@
+@@ -8,17 +8,18 @@
  `define CONFIG_VH_
  
  // LCD Display
 -`define LCD_ROTATE 0 // 0: 0 degree, 1: 90 degree, 2: 180 degree, 3: 270 degree (Left Rotate)
-+`define LCD_ROTATE 2 // 0: 0 degree, 1: 90 degree, 2: 180 degree, 3: 270 degree (Left Rotate)
++// Prototype PCB (2026-12-22, Fig. 28): LCD header on the left.
++`define LCD_ROTATE 3 // 0: 0 degree, 1: 90 degree, 2: 180 degree, 3: 270 degree (Left Rotate)
  
  // cpu
 -`define CLK_FREQ_MHZ 160  // operating clock frequency in MHz

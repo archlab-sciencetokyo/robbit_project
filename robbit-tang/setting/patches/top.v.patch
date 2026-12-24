@@ -14,7 +14,7 @@ diff --git a/top.v b/top.v
      reg rst_n = 0; initial #50 rst_n = 1;
  
  //==============================================================================
-@@ -111,8 +112,18 @@
+@@ -111,8 +112,17 @@
  */
  
      wire sda, scl, dc, res;
@@ -29,7 +29,6 @@ diff --git a/top.v b/top.v
 +        .motor_ain2 (),
 +        .motor_pwma (),
 +        .button     (2'b00),
-+        .led_o      (),
          .st7789_SDA (sda),
          .st7789_SCL (scl),
          .st7789_DC  (dc),

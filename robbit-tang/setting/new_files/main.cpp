@@ -206,9 +206,10 @@ int main() {
             gy = data & 0xffff;
             gz = data >> 16;
 
-            //calculation of roll
-            MadgwickFilter.updateIMU(-gz / 131.0f, gy / 131.0f, gx / 131.0f,
-                                     -az / 16384.0f, ay / 16384.0f, ax / 16384.0f);
+            // Use rotation about sensor X for the fore/aft balancing roll.
+            // Map sensor axes to filter axes (X, Z, -Y), preserving handedness.
+            MadgwickFilter.updateIMU(gx / 131.0f, gz / 131.0f, -gy / 131.0f,
+                                     ax / 16384.0f, az / 16384.0f, -ay / 16384.0f);
             roll = MadgwickFilter.getRoll();
         }
 
@@ -305,7 +306,7 @@ int main() {
         if (init) {
             init = 0;
             pg_lcd_set_pos(0, 0);
-            pg_lcd_prints_color("Self-BCar v3\n", COLOR_MAGENTA);
+            pg_lcd_prints_color("robbit v1\n", COLOR_MAGENTA);
             pg_lcd_prints("roll\n");
             pg_lcd_prints("power\n");
             pg_lcd_prints("PWM\n");
